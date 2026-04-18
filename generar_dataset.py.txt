@@ -1,0 +1,19 @@
+import pandas as pd
+import numpy as np
+
+np.random.seed(42)
+
+n = 1000
+
+categorias = ["ocio", "hogar", "salud", "transporte", "restauracion"]
+
+df = pd.DataFrame({
+    "id": range(1, n + 1),
+    "edad": np.random.randint(18, 80, n),
+    "gasto_mensual": np.random.randint(200, 600, n),
+    "categoria": np.random.choice(categorias, n)
+})
+
+df.to_csv("consumo.csv", index=False)
+
+print("Dataset generado correctamente: consumo.csv")

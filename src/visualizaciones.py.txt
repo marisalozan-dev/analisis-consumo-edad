@@ -1,0 +1,8 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+def grafico_gasto_por_rango(df):
+    plt.figure(figsize=(8,5))
+    sns.barplot(data=df, x="rango_edad", y="gasto_mensual", estimator="mean")
+    plt.title("Gasto promedio por rango de edad")
+    plt.savefig("resultados/grafico_gasto_por_edad.png")

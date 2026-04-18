@@ -1,0 +1,11 @@
+import pandas as pd
+
+def cargar_y_limpiar(ruta):
+    df = pd.read_csv(ruta)
+    df = df.dropna()
+    df["rango_edad"] = pd.cut(
+        df["edad"],
+        bins=[0, 39, 54, 120],
+        labels=["<40", "40-54", ">54"]
+    )
+    return df
